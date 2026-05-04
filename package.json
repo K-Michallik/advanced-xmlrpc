@@ -1,0 +1,36 @@
+{
+  "name": "advanced-xmlrpc",
+  "version": "0.0.0",
+  "scripts": {
+  "start": "npm run start --prefix advanced-xmlrpc-frontend",
+  "install-frontend": "npm install --prefix advanced-xmlrpc-frontend",
+  "lint": "npm run lint --prefix advanced-xmlrpc-frontend",
+  "build-frontend": "npm run build --prefix advanced-xmlrpc-frontend",
+  "copy-frontend": "ncp 'advanced-xmlrpc-frontend/dist' 'dist'",
+  "write-sbom": "npm run write-sbom-frontend",
+  "write-sbom-frontend": "write-ur-packages ./advanced-xmlrpc-frontend/package-lock.json dist",
+  "install-backend": "npm install --prefix advanced-xmlrpc-backend",
+  "copy-backend": "ncp 'advanced-xmlrpc-backend/dist' dist/advanced-xmlrpc-backend",
+  "build-backend": "npm run build --prefix advanced-xmlrpc-backend",
+  "prebuild": "npm run clean-dist && npm run clean-target && npm run validate-manifest",
+  "build-arm": "export ARCH=linux/arm64 && npm run build",
+  "postinstall": "npm run install-frontend && npm run install-backend",
+  "build": "npm run build-backend && npm run build-frontend",
+  "prepackage": "mkdir dist && npm run copy-backend && npm run copy-frontend && npm run copy-manifest && npm run copy-license && npm run write-sbom",
+  "postbuild": "npm run package",
+  "package": "package-urcap dist target",
+  "copy-manifest": "ncp 'manifest.yaml' 'dist/manifest.yaml'",
+  "copy-license": "ncp 'LICENSE' 'dist/LICENSE'",
+  "clean-dist": "rimraf dist",
+  "clean-target": "rimraf target",
+  "install-urcap": "install-urcap 'target/advanced-xmlrpc*.urcapx' '../manifest-spec-19.10.31.json'",
+  "delete-urcap": "delete-urcap krmi advanced-xmlrpc",
+  "validate-manifest": "validate-manifest 'manifest.yaml' '../manifest-spec-19.10.31.json'"
+},
+  "private": true,
+  "devDependencies": {
+  "@universal-robots/urcap-utils": "2.1.2",
+  "ncp": "2.0.0",
+  "rimraf": "5.0.7"
+  }
+}

@@ -1,0 +1,54 @@
+@if (applicationNode) {
+<div class="component">
+    <div class="left">
+        <ur-heading [type]="'h3'" [size]="'medium'">Advanced XML-RPC Pick Planner</ur-heading>
+        <p class="description">Configure the simulated vision planner defaults. The program node uses these parameters at runtime via XML-RPC.</p>
+
+        <ur-dialog-number-input
+            [label]="'Profile ID (1–3)'"
+            [value]="profileId"
+            [min]="1"
+            [max]="3"
+            [step]="1"
+            (valueChanged)="profileId = $event"
+        ></ur-dialog-number-input>
+
+        <ur-dialog-number-input
+            [label]="'Min Quality (0.0–1.0)'"
+            [value]="minQuality"
+            [min]="0"
+            [max]="1"
+            [step]="0.05"
+            (valueChanged)="minQuality = $event"
+        ></ur-dialog-number-input>
+
+        <ur-dialog-number-input
+            [label]="'Max Offset'"
+            [suffix]="'m'"
+            [value]="maxOffsetM"
+            [min]="0"
+            [max]="0.5"
+            [step]="0.01"
+            (valueChanged)="maxOffsetM = $event"
+        ></ur-dialog-number-input>
+
+        <ur-toggle-switch
+            [toggled]="enableMotion"
+            [label]="'Enable Motion (disables dry-run)'"
+            (handleToggle)="toggleMotion()"
+        ></ur-toggle-switch>
+
+        <div class="actions">
+            <ur-button (handleClick)="previewPlan()">Preview Plan</ur-button>
+            <ur-button (handleClick)="checkStatus()">Server Status</ur-button>
+        </div>
+    </div>
+
+    <div class="right">
+        @if (responseText) {
+        <ur-heading [type]="'h4'" [size]="'small'">{{ responseLabel }}</ur-heading>
+        <pre class="result-box">{{ responseText }}</pre>
+        }
+    </div>
+</div>
+}

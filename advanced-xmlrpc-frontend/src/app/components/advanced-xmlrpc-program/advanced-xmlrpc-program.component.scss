@@ -1,0 +1,12 @@
+.inline-component {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    gap: var(--spacing-03, 0.5rem);
+}
+
+.mode-indicator {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}

@@ -1,0 +1,22 @@
+{
+  "applicationNodes": [ 
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "advanced-xmlrpc-application.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "krmi-advanced-xmlrpc-advanced-xmlrpc-application"
+    }
+    ],
+  "programNodes": [ 
+    {
+      "excludeFromToolbox": false,
+      "translationPath": "assets/i18n/",
+      "iconURI": "assets/icons/advanced-xmlrpc.svg",
+      "behaviorURI": "advanced-xmlrpc-program.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "krmi-advanced-xmlrpc-advanced-xmlrpc-program"
+    }],
+  "smartSkills": [],
+  "sidebarItems": [],
+  "operatorScreens": []
+}

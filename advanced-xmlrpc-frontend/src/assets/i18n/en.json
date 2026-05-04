@@ -1,0 +1,23 @@
+{
+    "application": {
+        "nodes": {
+            "krmi-advanced-xmlrpc-advanced-xmlrpc-application": {
+                "title": "Advanced XML-RPC",
+                "supportiveText": "Simulated Vision Pick Planner"
+            }
+        }
+    },
+    "program": {
+        "tree": {
+            "nodes": {
+                "krmi-advanced-xmlrpc-advanced-xmlrpc-program": "Pick Plan"
+            }
+        }
+    },
+    "program-node-labels": {
+        "advanced-xmlrpc-program": {
+            "nodeTitle": "Pick Plan",
+            "subTitle": "Profile {{ profileId }}"
+        }
+    }
+}

@@ -1,0 +1,21 @@
+metadata:
+  vendorID: "krmi"
+  urcapID: "advanced-xmlrpc"
+  vendorName: "krmi"
+  urcapName: "Advanced XMLRPC"
+  version: 1.0.0
+artifacts:
+  webArchives:
+  - id: "advanced-xmlrpc-frontend"
+    folder: "advanced-xmlrpc-frontend"
+  
+  containers:
+  - id: "advanced-xmlrpc-backend"
+    image: "advanced-xmlrpc-backend:latest"
+    ingress:
+      - id: xmlrpc
+        containerPort: 12345
+        protocol: http
+        proxyUrl: /
+        # Uncomment this to enable live development of the backend. Run "hostname -I" to get the IP address of the host inside your dev container terminal.
+        # devUrl: http://172.30.0.2:12345
